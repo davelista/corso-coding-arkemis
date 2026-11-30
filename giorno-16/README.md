@@ -31,11 +31,22 @@ git pull
 
 Se `git switch main` risponde «Your local changes would be overwritten»: scrivete `git stash` e rifate `git switch main`.
 
-Poi in [`isola-partenza/app`](isola-partenza/app) c'è la pagina com'era alla fine dell'esercizio 2. Copiate i file dentro la vostra `giorno-14/isola-next/app`, sostituendo quelli che ci sono. Salvate e ricaricate il browser.
+Poi in [`isola-partenza`](isola-partenza) c'è la pagina com'era alla fine dell'esercizio 2, ed è un progetto completo:
+
+- **Avete ancora `giorno-14/isola-next`?** Copiate i file di `isola-partenza/app` dentro la vostra `giorno-14/isola-next/app`, sostituendo quelli che ci sono. Salvate e ricaricate il browser.
+- **Non l'avete più, o vi manca `package.json`?** Oggi lavorate direttamente in `isola-partenza`:
+
+```bash
+cd ~/corso-coding-arkemis/giorno-16/isola-partenza
+npm install
+npm run dev                  # poi aprite http://localhost:3000
+```
+
+Se `git pull` risponde «untracked working tree files would be overwritten»: avevate creato a mano qualche file in `giorno-16/isola-partenza` (`package.json`, `package-lock.json`, `next.config.mjs`, `jsconfig.json`). Cancellateli e rifate `git pull`.
 
 ## Prettier ed ESLint, su isola-next
 
-Prima fermate il server con **Ctrl+C**. Poi, nella cartella `giorno-14/isola-next`:
+Prima fermate il server con **Ctrl+C**. Poi, nella cartella `giorno-14/isola-next` (o `giorno-16/isola-partenza`, se lavorate lì):
 
 ```bash
 # Prettier, il sarto: mette in ordine la forma
