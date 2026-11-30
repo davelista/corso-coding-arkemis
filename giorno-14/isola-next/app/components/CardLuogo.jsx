@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import Bottone from "./Bottone";
 
 export default function CardLuogo({
@@ -9,7 +8,7 @@ export default function CardLuogo({
   zona = "L'Isola che non c'è",
   indizio,
   esplorato = false,
-  aperto,
+  aperto = false,
   onClick,
 }) {
   // const [indizioAperto, setIndizioAperto] = useState(false);
