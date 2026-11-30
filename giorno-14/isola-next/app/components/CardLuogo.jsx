@@ -9,15 +9,17 @@ export default function CardLuogo({
   zona = "L'Isola che non c'è",
   indizio,
   esplorato = false,
+  aperto,
+  onClick,
 }) {
-  const [indizioAperto, setIndizioAperto] = useState(false);
+  // const [indizioAperto, setIndizioAperto] = useState(false);
 
-  function apri_indizio() {
-    setIndizioAperto(!indizioAperto);
-  }
+  // function apri_indizio() {
+  //   setIndizioAperto(!indizioAperto);
+  // }
 
   let scritta = "Cerca qui";
-  if (indizioAperto) {
+  if (aperto) {
     scritta = "Chiudi";
   } else {
     scritta = "Apri indizio";
@@ -34,10 +36,10 @@ export default function CardLuogo({
 
       <p className="text-slate-400 mb-3">{descrizione}</p>
 
-      {indizioAperto && <p className="mt-4 italic text-amber-200">{indizio}</p>}
+      {aperto && <p className="mt-4 italic text-amber-200">{indizio}</p>}
 
       <Bottone
-        onClick={apri_indizio}
+        onClick={onClick}
         variante={esplorato ? "secondario" : "primario"}
         disabled={esplorato}
       >
