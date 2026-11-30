@@ -4,10 +4,14 @@ import { useState } from "react";
 import Bottone from "./Bottone.jsx";
 
 export default function CardLuogo({
-  nome, descrizione, zona = "Isola che non c'è", indizio, esplorato = false,
+  nome,
+  descrizione,
+  zona = "Isola che non c'è",
+  indizio,
+  esplorato = false,
+  aperto,
+  onCerca,
 }) {
-  const [aperto, setAperto] = useState(false);
-
   let scritta = "Cerca qui";
   if (aperto) scritta = "Chiudi";
   if (esplorato) scritta = "Già esplorato";
@@ -19,7 +23,7 @@ export default function CardLuogo({
       <p className="mt-1 text-slate-300">{descrizione}</p>
       {aperto && <p className="mt-4 italic text-amber-200">{indizio}</p>}
       <Bottone
-        onClick={() => setAperto(!aperto)}
+        onClick={onCerca}
         disabled={esplorato}
         variante={esplorato ? "secondario" : "primario"}
       >
