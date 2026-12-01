@@ -1,0 +1,6 @@
+# Cosa NON copiare nell'immagine del frontend
+node_modules
+.next
+.env
+.env.local
+.git

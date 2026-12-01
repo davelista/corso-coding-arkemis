@@ -1,0 +1,38 @@
+# IL METRO · solo frontend (Next.js).
+#
+# Dove va: nel VOSTRO repo, in .github/workflows/controlli.yml
+# Cosa cambiare: "frontend" con la cartella dove c'è il vostro package.json.
+# Se package.json è nella cartella principale, un punto: .
+#
+# Prima del push, sul vostro computer, nella cartella del frontend:
+#   npx eslint .
+#   npm run build
+#
+# Le righe che iniziano con # sono comandi in più, spenti.
+# Per accenderli: selezionatele e premete Ctrl+/ (Cmd+/ su Mac).
+
+name: Controlli
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: lts/*
+      - run: npm ci
+      - run: npx eslint .
+      # IN PIÙ · Prettier controlla la forma senza cambiare niente (serve Prettier installato)
+      # - run: npx prettier . --check
+      - run: npm run build
+      # IN PIÙ · i test del frontend, se ne avete (serve lo script "test" in package.json)
+      # - run: npm test

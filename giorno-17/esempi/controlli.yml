@@ -1,0 +1,43 @@
+# Il metro di Mary Poppins: a ogni pull request misura il vostro progetto.
+#
+# Dove va: nel VOSTRO repo del progetto, in .github/workflows/controlli.yml
+# Cosa cambiare: "frontend" (due volte) con il nome della cartella dove c'è
+# il package.json del vostro frontend. Se è nella cartella principale, un punto: .
+
+name: Controlli
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: lts/*
+      - run: npm ci
+      - run: npx eslint .
+      - run: npm run build
+
+  # PER CHI CORRE: selezionate le righe da «# backend:» fino in fondo, poi Ctrl+/ (Cmd+/ su Mac):
+  # VS Code toglie il # e lo spazio dopo, e il rientro resta giusto.
+  # Cambiate "backend" con il nome della cartella dove c'è il vostro main.py.
+  # backend:
+  #   runs-on: ubuntu-latest
+  #   defaults:
+  #     run:
+  #       working-directory: backend
+  #   steps:
+  #     - uses: actions/checkout@v6
+  #     - uses: actions/setup-python@v6
+  #       with:
+  #         python-version: "3.12"
+  #     - run: pip install ruff
+  #     - run: ruff check .

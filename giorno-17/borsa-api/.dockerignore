@@ -1,0 +1,5 @@
+# Cosa NON mettere nella borsa (è il fratello del .gitignore)
+.venv
+__pycache__
+.env
+.git

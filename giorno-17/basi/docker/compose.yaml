@@ -1,0 +1,49 @@
+# COMPOSE: database, backend e frontend, accesi insieme.
+#
+# Dove va: nella cartella principale del progetto, quella che contiene
+# le cartelle frontend e backend. Accanto ci va il file .env
+# (copiate .env.example in .env e mettete i valori veri).
+#
+#   docker compose up --build -d     accende tutto (e ricostruisce se avete cambiato il codice)
+#   docker compose ps                chi è acceso
+#   docker compose logs -f api       cosa scrive il backend (Ctrl+C per uscire)
+#   docker compose down              spegne tutto (i dati del database restano)
+#   docker compose down -v           spegne tutto e CANCELLA i dati del database
+#
+# Poi: frontend su http://localhost:3000, API su http://localhost:8000/docs
+# Non avete ancora il frontend? Mettete un # davanti a tutte le righe di "web".
+
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_NAME}
+    volumes:
+      - dati-db:/var/lib/postgresql/data
+    # Per guardare il database da fuori (DBeaver, psql) sulla porta 5433:
+    # ports:
+    #   - "5433:5432"
+
+  api:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    env_file: .env
+    depends_on:
+      - db
+
+  web:
+    build:
+      context: ./frontend
+      args:
+        NEXT_PUBLIC_API_URL: http://localhost:8000
+    ports:
+      - "3000:3000"
+    depends_on:
+      - api
+
+# Il "cassetto" dove Postgres tiene i dati: resta anche dopo docker compose down
+volumes:
+  dati-db:

@@ -1,0 +1,41 @@
+# IL METRO · solo backend (FastAPI). Per chi non ha ancora il frontend.
+#
+# Dove va: nel VOSTRO repo, in .github/workflows/controlli.yml
+# Cosa cambiare: "backend" con la cartella dove c'è il vostro main.py.
+# Se main.py è nella cartella principale, un punto: .
+#
+# Prima del push, sul vostro computer (venv acceso):
+#   pip install ruff
+#   ruff check .            trova gli errori
+#   ruff check --fix .      sistema da solo quelli facili, come gli import inutili
+#
+# Le righe che iniziano con # sono comandi in più, spenti.
+# Per accenderli: selezionatele e premete Ctrl+/ (Cmd+/ su Mac).
+
+name: Controlli
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install ruff
+      - run: ruff check .
+      # IN PIÙ · Ruff controlla anche la forma, come Prettier
+      # - run: ruff format --check .
+      # IN PIÙ · i test con pytest, se ne avete (servono le librerie del progetto)
+      # - run: pip install -r requirements.txt pytest
+      # - run: pytest
+      # IN PIÙ · controlla che l'immagine Docker si costruisca (serve il Dockerfile)
+      # - run: docker build -t prova-backend .

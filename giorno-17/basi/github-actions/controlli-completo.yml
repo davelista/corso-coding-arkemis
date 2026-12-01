@@ -1,0 +1,60 @@
+# IL METRO · versione completa: frontend + backend.
+#
+# Dove va: nel VOSTRO repo, in .github/workflows/controlli.yml
+# Cosa cambiare: "frontend" e "backend" con i nomi delle vostre cartelle
+# (quella con package.json e quella con main.py). Se una sta nella
+# cartella principale, scrivete un punto: .
+#
+# Le righe che iniziano con # sono comandi in più, spenti.
+# Per accenderli: selezionatele e premete Ctrl+/ (Cmd+/ su Mac).
+
+name: Controlli
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: lts/*
+      - run: npm ci
+      - run: npx eslint .
+      # IN PIÙ · Prettier controlla la forma senza cambiare niente (serve Prettier installato)
+      # - run: npx prettier . --check
+      - run: npm run build
+      # IN PIÙ · i test del frontend, se ne avete (serve lo script "test" in package.json)
+      # - run: npm test
+
+  backend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install ruff
+      - run: ruff check .
+      # IN PIÙ · Ruff controlla anche la forma, come Prettier
+      # - run: ruff format --check .
+      # IN PIÙ · i test con pytest, se ne avete (servono le librerie del progetto)
+      # - run: pip install -r requirements.txt pytest
+      # - run: pytest
+
+  # IN PIÙ · controlla che l'immagine Docker del backend si costruisca (serve il Dockerfile in backend)
+  # docker:
+  #   runs-on: ubuntu-latest
+  #   steps:
+  #     - uses: actions/checkout@v6
+  #     - run: docker build -t prova-backend backend
