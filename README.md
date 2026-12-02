@@ -26,6 +26,7 @@ Il repository del corso. Ogni giorno compare una cartella nuova: `giorno-01`, `g
 | 15 | Lo stato, e il tè dei matti | [giorno-15](giorno-15) |
 | 16 | L'armadio: ESLint, Prettier e shadcn | [giorno-16](giorno-16) |
 | 17 | La borsa e il metro: Docker e GitHub Actions | [giorno-17](giorno-17) |
+| 19 | Demo Day: come preparare la presentazione | [demo-day](demo-day) |
 
 ## La prima volta
 
