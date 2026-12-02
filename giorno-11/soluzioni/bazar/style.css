@@ -1,0 +1,20 @@
+body {
+  background: #F4E3C1;
+  color: #1B1B3A;
+  font-family: Georgia, serif;
+}
+header { text-align: center; }
+h1 { font-size: 3rem; }
+.tesori {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.card {
+  flex: 1;
+  border: 2px solid #1B1B3A;
+  border-radius: 8px;
+  padding: 1rem;
+}
+.maledetto { border-color: #B3261E; }
+footer { margin-top: 2rem; }

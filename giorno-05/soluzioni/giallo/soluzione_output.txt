@@ -1,0 +1,77 @@
+    data    |   ora    |    luogo     |   tipo    |                                                                                                                                                                                                                                                                                                                 descrizione                                                                                                                                                                                                                                                                                                                  
+------------+----------+--------------+-----------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ 2026-10-13 | 18:20:00 | Largo Commit | disturbo  | Linea Menta: un piccione sale a Largo Commit e si rifiuta di scendere fino al capolinea. Identificato, rilasciato, offeso.
+ 2026-10-13 | 23:58:00 | Piazza Query | scomparsa | Linea Menta, ultimo treno delle 23:52 da Porta Codice. Arriva a Piazza Query alle 23:58 con tre vagoni su quattro: il terzo non c'è più. Viene ritrovato alle 6:10 del giorno dopo nella stazione chiusa di Vecchia Fiera, con le luci accese. A bordo lo chef Ottavio Brambilla, addormentato. Sparita la sua valigetta con il quaderno delle ricette. Testimoni: il sassofonista che suona ogni sera a Porta Codice e la signora che abita all'ultimo civico di Via dei Tornelli, di fronte all'uscita di servizio di Vecchia Fiera. Ipotesi della centrale: anomalia tecnica. Ipotesi del commissario Mapelli: anomalia tecnica un corno.
+(2 rows)
+
+ id  |   nome   | cognome | strumento 
+-----+----------+---------+-----------
+ 366 | Fernando | Pozzi   | sassofono
+(1 row)
+
+ id  |   nome   | cognome | civico 
+-----+----------+---------+--------
+ 392 | Adalgisa | Brivio  |     41
+(1 row)
+
+   nome   | cognome |                                                                                                                                                                                testo                                                                                                                                                                                 
+----------+---------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Adalgisa | Brivio  | Io dormo poco. All'1:12 la porta di servizio di Vecchia Fiera, chiusa da vent'anni, si è aperta: il lettore del badge ha fatto bip e si è accesa la lucina verde. È uscito un uomo con una valigetta di pelle, l'ha messa nel cestino di una bici a noleggio e se n'è andato. Mio marito dice che me lo sono sognato. Mio marito dorme.
+ Fernando | Pozzi   | Alle 23:49 mi passa davanti un tizio con la giacca arancione catarifrangente, quella dei manutentori della metro. Al tornello il display mostra il suo abbonamento: annuale, il codice iniziava con MN-77, il resto non l'ho letto perché stavo facendo l'assolo. Poi è salito sul terzo vagone. Ha buttato venti centesimi nella mia custodia: tirchio, ma educato.
+(2 rows)
+
+  nome   | cognome  | professione | codice  |   ora    
+---------+----------+-------------+---------+----------
+ Tiziano | Bellotti | idraulico   | MN-7719 | 23:47:16
+ Furio   | Ganassi  | manutentore | MN-7731 | 23:49:29
+(2 rows)
+
+  nome   | cognome  |   stazione   |    data    |   ora    |  verso  
+---------+----------+--------------+------------+----------+---------
+ Tiziano | Bellotti | Porta Codice | 2026-10-13 | 23:47:16 | entrata
+ Furio   | Ganassi  | Porta Codice | 2026-10-13 | 23:49:29 | entrata
+ Tiziano | Bellotti | Piazza Query | 2026-10-13 | 23:59:57 | uscita
+(3 rows)
+
+ badge  |   ora    | matricola | squadra | nome | cognome 
+--------+----------+-----------+---------+------+---------
+ B-0451 | 01:12:37 | M-394     | Notte 3 | Ugo  | Ferri
+(1 row)
+
+ id | matricola |    dal     |     al     | destinazione | nome | cognome 
+----+-----------+------------+------------+--------------+------+---------
+  5 | M-394     | 2026-10-05 | 2026-10-18 | Cagliari     | Ugo  | Ferri
+(1 row)
+
+  nome   | cognome | squadra | codice  |    tipo     
+---------+---------+---------+---------+-------------
+ Tina    | Riva    | Notte 3 | MN-3985 | annuale
+ Ugo     | Ferri   | Notte 3 | MN-4471 | annuale
+ Carlo   | Costa   | Notte 3 | MN-5096 | settimanale
+ Furio   | Ganassi | Notte 3 | MN-7731 | annuale
+ Giorgio | Quadri  | Notte 3 | MN-8543 | settimanale
+(5 rows)
+
+                                                                                                                                                                                                                                                                                      verifica                                                                                                                                                                                                                                                                                       
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ ESATTO! Il commissario Mapelli posa il caffè e vi stringe la mano. Messo alle strette, il colpevole confessa: «Va bene, va bene. Ho staccato io il vagone e ho girato lo scambio verso Vecchia Fiera, col badge di Ugo. Ma il lavoro me l'hanno commissionato. Il nome non lo so: mi chiamava sempre da un numero fisso, sempre dopo le dieci di sera, e le telefonate duravano pochissimo, meno di un minuto. Mi ha pagato con tre bonifici. Diceva solo: il risotto deve tornare a chi lo merita.» Chi è il mandante? Quando lo sapete: SELECT verifica_mandante('Nome Cognome');
+(1 row)
+
+  nome   |  cognome  | professione | quanti | totale  
+---------+-----------+-------------+--------+---------
+ Ercole  | Ravanelli | ristoratore |      3 | 6000.00
+ Rosaria | Ganassi   | pensionata  |      3 |  150.00
+(2 rows)
+
+  nome   |  cognome  | telefonate | durata_max 
+---------+-----------+------------+------------
+ Carla   | Fumagalli |          1 |         45
+ Ercole  | Ravanelli |          4 |         47
+ Rosaria | Ganassi   |         13 |       3144
+(3 rows)
+
+                                                   verifica_mandante                                                   
+-----------------------------------------------------------------------------------------------------------------------
+ CASO CHIUSO! Il quaderno torna allo chef, il mandante in questura. Scrivete in chat l'orario e la query della svolta.
+(1 row)
+
