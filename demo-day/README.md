@@ -99,7 +99,7 @@ La sera prima:
 - [ ] Il piano B è pronto: video o screenshot
 - [ ] Il link al repo (e all'app, se è online) è nell'ultima slide
 
-La mattina:
+Il giorno stesso:
 
 - [ ] Ho avviato l'app, in locale o online, almeno 15 minuti prima del mio turno
 - [ ] Ho fatto il login con l'utente della demo
